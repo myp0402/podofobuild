@@ -38,9 +38,10 @@ jobs:
           cmake --build . --config Debug
           cd ../..
           tar -zcvf ./podofo.tar.gz ./podofo
+      
       - name: Upload # 上传
-          uses: softprops/action-gh-release@v2 # 使用第三方actions 上传
-          if: startsWith(github.ref, 'refs/tags/') # 仅在tag时上传
-          with:
-            files: ./podofo.tar.gz # 上传的文档
+        uses: softprops/action-gh-release@v2 # 使用第三方actions 上传
+        if: startsWith(github.ref, 'refs/tags/') # 仅在tag时上传
+        with:
+          files: ./podofo.tar.gz # 上传的文档
           
